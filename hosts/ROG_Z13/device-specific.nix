@@ -38,6 +38,8 @@
     }
   ];
 
+  networking.firewall.allowedTCPPorts = [ 8469 ];
+
   swapDevices = [
     {
       device = "/var/lib/swapfile";
