@@ -19,9 +19,6 @@
 
     nixvim.url = "github:nix-community/nixvim";
 
-    nixos-vscode-server.url = "github:nix-community/nixos-vscode-server";
-    nixos-vscode-server.inputs.nixpkgs.follows = "nixpkgs";
-
     stylix.url = "github:danth/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -48,7 +45,6 @@
       nix-flatpak,
       minegrub-theme,
       nixvim,
-      nixos-vscode-server,
       stylix,
       niri,
       astal-shell,
@@ -232,8 +228,7 @@
                 ./mods/themes/darksol/oswide.nix
                 ./mods/themes/darksol/launcher.nix
                 ./mods/softwares/internet/firefox.nix
-                ./mods/services/SolOS_Private/miniserver.nix
-                ./mods/services/SolOS_Private/sayuki/zeroclaw.nix
+                ./mods/services/SolOS_Private/miniserver/default.nix
                 ./mods/services/ssh/default.nix
                 ./mods/services/minecraft/nix-minecraft.nix
                 ./mods/services/minecraft/mcbugus.nix
@@ -275,63 +270,6 @@
                 ./hosts/MachenikeMini/device-specific.nix
                 ./mods/services/zeroclaw.nix
                 ./mods/services/ssh.nix
-              ];
-          };
-
-          "XuLab" = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            modules =
-              niriDesktop
-              ++ kdeDesktop
-              ++ createSoftwares
-              ++ [
-                ./mods/core/kernels/linux-zen.nix
-                ./hosts/XuLab/device-specific.nix
-                ./mods/core/drivers/nvidia/nvidia.nix
-                ./users/XuLab/user.nix
-                ./mods/services/tailscale.nix
-              ];
-          };
-
-          "SOLOSISO" = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            modules = [
-              "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix"
-              "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix"
-
-              ({ pkgs, ... }: {
-                nixpkgs.config.allowUnfree = true;
-                isoImage.contents = [
-                  {
-                    source = self.nixosConfigurations.SolXPS26.config.system.build.toplevel;
-                    target = "/target-system";
-                  }
-                ];
-                # environment.etc."nixos-config".source = ./.;
-                hardware.enableAllFirmware = true;
-              })
-            ];
-          };
-
-          "SOLOSISO2" = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            modules =
-              guiModules
-              ++ niriDesktop
-              ++ [
-                "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-base.nix"
-                "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix"
-
-                # ({ pkgs, ... }: {
-                #   isoImage.contents = [
-                #     {
-                #       source = self.nixosConfigurations.SolXPS26.config.system.build.toplevel;
-                #       target = "/target-system";
-                #     }
-                #   ];
-                # })
-                ./users/Sol/user.nix
-                ./users/Sol/home.nix
               ];
           };
         };
