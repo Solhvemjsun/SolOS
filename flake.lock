@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794473224,
-        "narHash": "sha256-QZdCzhm+jhHB8+C3EII9bipeKV4vx+iEIrCoIQHs35U=",
+        "lastModified": 1798114343,
+        "narHash": "sha256-ofkakbUdWRGNzG5qkHlohlDYFspP3Ykcit6U6QFxOf0=",
         "owner": "Oprain",
         "repo": "astal-shell",
-        "rev": "82d60d2e6758f4f8874d642a113fb0b3ef54fc74",
+        "rev": "42cd82be839593b4557a2b1bb9ee9865ebd7b1dc",
         "type": "github"
       },
       "original": {
