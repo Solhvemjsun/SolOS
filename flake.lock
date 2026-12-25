@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794473224,
-        "narHash": "sha256-QZdCzhm+jhHB8+C3EII9bipeKV4vx+iEIrCoIQHs35U=",
+        "lastModified": 1798118803,
+        "narHash": "sha256-DJaoX92tSsv5BKliiYM1KEg+11wuxYH/6kn85veDTxU=",
         "owner": "Oprain",
         "repo": "astal-shell",
-        "rev": "82d60d2e6758f4f8874d642a113fb0b3ef54fc74",
+        "rev": "144796cf49b432cf16755c8fc05bf35fcf15285f",
         "type": "github"
       },
       "original": {
@@ -551,7 +551,29 @@
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "plasma-manager": "plasma-manager",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "witness-engine-app": "witness-engine-app"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "witness-engine-app",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1788505699,
+        "narHash": "sha256-PSPDCdbEBEbSDCWcqv5GkbyD2ACQ9Diz6vmEbWdy4dM=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "9eccf73c5b810052f08aa77ae0548c383259f17f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "stylix": {
@@ -697,6 +719,27 @@
         "owner": "tinted-theming",
         "repo": "base16-zed",
         "type": "github"
+      }
+    },
+    "witness-engine-app": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1798136375,
+        "narHash": "sha256-MZXUObUP5fuuHxoG27Hjo0/2j0le1uT55LyBz/2ZffQ=",
+        "ref": "refs/heads/main",
+        "rev": "ff688c9b46dee4e6f6180e4eb896b0f570e43a1a",
+        "revCount": 261,
+        "type": "git",
+        "url": "ssh://git@github.com/bluxlabs/witness-engine-app"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/bluxlabs/witness-engine-app"
       }
     },
     "xwayland-satellite-stable": {

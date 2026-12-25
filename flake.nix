@@ -33,6 +33,9 @@
 
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
     nix-minecraft.inputs.nixpkgs.follows = "nixpkgs";
+
+    witness-engine-app.url = "git+ssh://git@github.com/bluxlabs/witness-engine-app";
+    witness-engine-app.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -50,6 +53,7 @@
       astal-shell,
       plasma-manager,
       nix-minecraft,
+      witness-engine-app,
       ...
     }:
     let
@@ -122,6 +126,10 @@
         ./mods/softwares/gaming/minecraft.nix
         ./mods/softwares/gaming/steam.nix
       ];
+      witnessEngineTest = [
+        inputs.witness-engine-app.nixosModules.default
+        { programs.witness-engine.enable = true; }
+      ];
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
@@ -167,10 +175,12 @@
               ++ flatpakModules
               ++ createSoftwares
               ++ personalSoftwares
+              ++ witnessEngineTest
               ++ [
                 ./hosts/ROG_Z13/device-specific.nix
                 ./users/Sol/user.nix
                 ./users/Sol/home.nix
+                ./mods/core/kernels/linux-rt.nix
                 ./mods/core/drivers/amdgpu/amdgpu.nix
                 ./mods/core/drivers/usb/bolt.nix
                 ./mods/core/drivers/firmwares/closed.nix
