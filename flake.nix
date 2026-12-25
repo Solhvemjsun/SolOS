@@ -180,7 +180,6 @@
                 ./hosts/ROG_Z13/device-specific.nix
                 ./users/Sol/user.nix
                 ./users/Sol/home.nix
-                ./mods/core/kernels/linux-rt.nix
                 ./mods/core/drivers/amdgpu/amdgpu.nix
                 ./mods/core/drivers/usb/bolt.nix
                 ./mods/core/drivers/firmwares/closed.nix
