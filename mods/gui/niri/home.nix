@@ -432,8 +432,6 @@
     };
   };
 
-  services.swaync.enable = false;
-
   services.astal-notifd = {
     enable = true;
   };
