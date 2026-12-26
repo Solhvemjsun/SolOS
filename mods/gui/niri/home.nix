@@ -317,6 +317,16 @@
           # Tag for overviews
           "Mod+Tab".action = toggle-overview;
 
+          # Notifications (astal-notifd + astal-shell)
+          "Mod+N" = {
+            action = spawn "astal-notifd" "ctl" "toggle-center";
+            hotkey-overlay.title = "Toggle Notification Center";
+          };
+          "Mod+Shift+N" = {
+            action = spawn "astal-notifd" "ctl" "dnd" "toggle";
+            hotkey-overlay.title = "Toggle Do Not Disturb";
+          };
+
           # Open and close windows
           "Mod+Q".action = close-window;
           "Mod+E" = {
@@ -337,19 +347,15 @@
           # "XF86PowerOff".action = exec "$(echo -e \"Shutdown\\nReboot\\nLock\\nLogout\\nSuspend\" | wofi --dmenu --prompt \"Power Menu\" --width 300 --height 200); case \"$action\" in \"Lock\") hyprlock;; \"Logout\") hyprctl dispatch exit;; \"Suspend\") systemctl suspend;; \"Reboot\") systemctl reboot;; \"Shutdown\") systemctl poweroff;; esac";
 
           # Function keys
-          "XF86AudioLowerVolume".action =
-            exec "pamixer -d 10 && notify-send \"Volume $(pamixer --get-volume)%\" -t 500";
-          "Xf86AudioRaiseVolume".action =
-            exec "pamixer -i 10 && notify-send \"Volume $(pamixer --get-volume)%\" -t 500";
+          "XF86AudioLowerVolume".action = exec "pamixer -d 10";
+          "XF86AudioRaiseVolume".action = exec "pamixer -i 10";
 
-          "XF86AudioMute".action = exec "pamixer -t && notify-send \"Mute $(pamixer --get-mute)\" -t 500";
+          "XF86AudioMute".action = exec "pamixer -t";
           "XF86AudioMicMute".action = exec "pamixer --default-source -m && notify-send \"Mic mute\" -t 500";
           "XF86AudioPlay".action = exec "playerctl play-pause";
 
-          "XF86MonBrightnessDown".action =
-            exec "brightnessctl set 10%- && notify-send \"Brightness $(brightnessctl -m | cut -d, -f4)\" -t 500";
-          "XF86MonBrightnessUp".action =
-            exec "brightnessctl set 10%+ && notify-send \"Brightness $(brightnessctl -m | cut -d, -f4)\" -t 500";
+          "XF86MonBrightnessDown".action = exec "brightnessctl set 10%-";
+          "XF86MonBrightnessUp".action = exec "brightnessctl set 10%+";
 
           # Screenshot Keybindings
           "Print".action.screenshot = {
@@ -426,9 +432,17 @@
     };
   };
 
-  services.swaync = {
+  services.swaync.enable = false;
+
+  services.astal-notifd = {
     enable = true;
   };
 
-  services.astal-shell.enable = true;
+  services.astal-shell = {
+    enable = true;
+    lockCommand = [ "hyprlock" ];
+    notifications = {
+      enable = true;
+    };
+  };
 }
