@@ -317,10 +317,10 @@
           # Tag for overviews
           "Mod+Tab".action = toggle-overview;
 
-          # Notifications (astal-notifd + astal-shell)
+          # Control / Notification Center (astal-shell + astal-notifd)
           "Mod+N" = {
-            action = spawn "astal-notifd" "ctl" "toggle-center";
-            hotkey-overlay.title = "Toggle Notification Center";
+            action = spawn "astal-shell" "--toggle-center";
+            hotkey-overlay.title = "Toggle Control / Notification Center";
           };
           "Mod+Shift+N" = {
             action = spawn "astal-notifd" "ctl" "dnd" "toggle";
@@ -430,10 +430,6 @@
     settings = {
       confirm_os_window_close = 0;
     };
-  };
-
-  services.astal-notifd = {
-    enable = true;
   };
 
   services.astal-shell = {
