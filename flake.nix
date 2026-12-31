@@ -161,7 +161,7 @@
                 ./mods/themes/darksol/oswide.nix
                 ./mods/themes/darksol/launcher.nix
                 ./mods/services/tailscale/default.nix
-                ./mods/softwares/net/clash.nix
+                ./mods/softwares/net/throne.nix
               ];
           };
 
@@ -188,7 +188,7 @@
                 ./mods/themes/darksol/oswide.nix
                 ./mods/themes/darksol/launcher.nix
                 ./mods/services/tailscale/default.nix
-                ./mods/softwares/net/clash.nix
+                ./mods/softwares/net/throne.nix
                 ./mods/softwares/virtualize/waydroid.nix
               ];
           };
