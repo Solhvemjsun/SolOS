@@ -59,6 +59,7 @@
     let
       coreModules = [
         ./mods/core/platforms/nixos.nix
+        ./mods/core/kernels/default.nix
         ./mods/core/locales/california/timezone.nix
         ./mods/core/nix/default.nix
         ./mods/core/drivers/network/networkmanager.nix
